@@ -1,0 +1,832 @@
+[
+    {
+        "id": "flow1",
+        "type": "tab",
+        "label": "Giao thông ESP32",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "mqtt-in-esp1",
+        "type": "mqtt in",
+        "z": "flow1",
+        "name": "MQTT ESP1",
+        "topic": "from-esp1",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 40,
+        "wires": [
+            [
+                "text-esp1",
+                "74130ca1e25391e7"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt-in-esp2",
+        "type": "mqtt in",
+        "z": "flow1",
+        "name": "MQTT ESP2",
+        "topic": "from-esp2",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "mqtt_broker_node",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 120,
+        "wires": [
+            [
+                "text-esp2",
+                "2a85cab508dcc6fb"
+            ]
+        ]
+    },
+    {
+        "id": "text-esp1",
+        "type": "ui_text",
+        "z": "flow1",
+        "group": "ui-group-esp1",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "name": "Trạng thái ESP1",
+        "label": "ESP1:",
+        "format": "{{msg.payload.state}}",
+        "layout": "row-left",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 580,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "text-esp2",
+        "type": "ui_text",
+        "z": "flow1",
+        "group": "ui-group-esp1",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "Trạng thái ESP2",
+        "label": "ESP2:",
+        "format": "{{msg.payload.state}}",
+        "layout": "row-left",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 600,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "btn-pause-esp1",
+        "type": "ui_button",
+        "z": "flow1",
+        "name": "Pause R-G",
+        "group": "ui-group-esp1",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "PAUSE R-G",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#ffcc00",
+        "className": "",
+        "icon": "",
+        "payload": "PAUSE",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 240,
+        "wires": [
+            [
+                "4f52597bdb171cd9",
+                "4a1cb29c3cdca5d1",
+                "44810a2afb5551ec"
+            ]
+        ]
+    },
+    {
+        "id": "btn-continue-esp1",
+        "type": "ui_button",
+        "z": "flow1",
+        "name": "Continue ",
+        "group": "ui-group-esp1",
+        "order": 7,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "CONTINUE",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#66cc66",
+        "className": "",
+        "icon": "",
+        "payload": "CONTINUE",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 80,
+        "y": 340,
+        "wires": [
+            [
+                "4f52597bdb171cd9",
+                "4a1cb29c3cdca5d1",
+                "44810a2afb5551ec"
+            ]
+        ]
+    },
+    {
+        "id": "btn-emergency-esp1",
+        "type": "ui_button",
+        "z": "flow1",
+        "name": "Emergency ",
+        "group": "ui-group-esp1",
+        "order": 8,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "EMERGENCY",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "red",
+        "className": "",
+        "icon": "",
+        "payload": "YELLOW_EMERGENCY",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 400,
+        "wires": [
+            [
+                "4f52597bdb171cd9",
+                "4a1cb29c3cdca5d1",
+                "44810a2afb5551ec"
+            ]
+        ]
+    },
+    {
+        "id": "btn-resume-esp1",
+        "type": "ui_button",
+        "z": "flow1",
+        "name": "Resume ",
+        "group": "ui-group-esp1",
+        "order": 9,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "RESUME",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#00bfff",
+        "className": "",
+        "icon": "",
+        "payload": "RESUME",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 460,
+        "wires": [
+            [
+                "4f52597bdb171cd9",
+                "4a1cb29c3cdca5d1",
+                "44810a2afb5551ec"
+            ]
+        ]
+    },
+    {
+        "id": "4f52597bdb171cd9",
+        "type": "mqtt out",
+        "z": "flow1",
+        "name": "SEND to ESP1",
+        "topic": "to-esp1",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_node",
+        "x": 660,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "44810a2afb5551ec",
+        "type": "mqtt out",
+        "z": "flow1",
+        "name": "SEND to ESP2",
+        "topic": "to-esp2",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_node",
+        "x": 680,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "4a1cb29c3cdca5d1",
+        "type": "debug",
+        "z": "flow1",
+        "name": "buttonState",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 670,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "4752bb6110ea4ed8",
+        "type": "aedes broker",
+        "z": "flow1",
+        "name": "",
+        "mqtt_port": 1883,
+        "mqtt_ws_bind": "port",
+        "mqtt_ws_port": "",
+        "mqtt_ws_path": "",
+        "cert": "",
+        "key": "",
+        "certname": "",
+        "keyname": "",
+        "persistence_bind": "memory",
+        "dburl": "",
+        "usetls": false,
+        "x": 870,
+        "y": 40,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "4e76c4c7fea9a557",
+        "type": "ui_button",
+        "z": "flow1",
+        "name": "Pause G-R",
+        "group": "ui-group-esp1",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "PAUSE G-R",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#ffcc00",
+        "className": "",
+        "icon": "",
+        "payload": "PAUSEREVERSE",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 280,
+        "wires": [
+            [
+                "4f52597bdb171cd9",
+                "4a1cb29c3cdca5d1",
+                "44810a2afb5551ec"
+            ]
+        ]
+    },
+    {
+        "id": "74130ca1e25391e7",
+        "type": "function",
+        "z": "flow1",
+        "name": "Format ESP1",
+        "func": "const time = new Date().toLocaleTimeString();\nmsg.payload = {\n    time,\n    id: msg.payload.id,\n    state: msg.payload.state,\n    countdown: msg.payload.countdown || 'N/A'\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "a36eca956169ac08",
+                "3a77cf828d6dc100"
+            ]
+        ]
+    },
+    {
+        "id": "2a85cab508dcc6fb",
+        "type": "function",
+        "z": "flow1",
+        "name": "Format ESP2",
+        "func": "const time = new Date().toLocaleTimeString();\nmsg.payload = {\n    time,\n    id: msg.payload.id,\n    state: msg.payload.state,\n    countdown: msg.payload.countdown || 'N/A'\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 140,
+        "wires": [
+            [
+                "a36eca956169ac08",
+                "c9c576c28a752f3c"
+            ]
+        ]
+    },
+    {
+        "id": "a70e35dd9cd483cd",
+        "type": "ui_table",
+        "z": "flow1",
+        "group": "ui-group-esp1",
+        "name": "Bảng trạng thái đèn",
+        "order": 3,
+        "width": "12",
+        "height": 6,
+        "columns": [
+            {
+                "field": "time",
+                "title": "Thời gian",
+                "width": "20%",
+                "align": "left",
+                "formatter": "plaintext",
+                "formatterParams": {
+                    "target": "_blank"
+                }
+            },
+            {
+                "field": "id",
+                "title": "ESP",
+                "width": "20%",
+                "align": "left",
+                "formatter": "plaintext",
+                "formatterParams": {
+                    "target": "_blank"
+                }
+            },
+            {
+                "field": "state",
+                "title": "Trạng thái",
+                "width": "30%",
+                "align": "left",
+                "formatter": "plaintext",
+                "formatterParams": {
+                    "target": "_blank"
+                }
+            },
+            {
+                "field": "countdown",
+                "title": "Bộ đếm",
+                "width": "20%",
+                "align": "left",
+                "formatter": "plaintext",
+                "formatterParams": {
+                    "target": "_blank"
+                }
+            }
+        ],
+        "outputs": 1,
+        "cts": true,
+        "x": 790,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a36eca956169ac08",
+        "type": "function",
+        "z": "flow1",
+        "name": "updateTable",
+        "func": "\nlet table = flow.get(\"uidTable\") || [];\ntable.unshift(msg.payload);\nif (table.length > 100) table.pop();\nflow.set(\"uidTable\", table);\nmsg.payload = table;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 120,
+        "wires": [
+            [
+                "a70e35dd9cd483cd"
+            ]
+        ]
+    },
+    {
+        "id": "gen_json",
+        "type": "function",
+        "z": "flow1",
+        "name": "Tao JSON",
+        "func": "let red = flow.get(\"time_red\") || 10000;\nlet green = flow.get(\"time_green\") || 10000;\nlet yellow = flow.get(\"time_yellow\") || 3000;\n\nmsg.payload = {\n    RED: parseInt(red),\n    GREEN: parseInt(green),\n    YELLOW: parseInt(yellow)\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 910,
+        "y": 300,
+        "wires": [
+            [
+                "44810a2afb5551ec",
+                "4f52597bdb171cd9"
+            ]
+        ]
+    },
+    {
+        "id": "ca95386e94c437c9",
+        "type": "ui_button",
+        "z": "flow1",
+        "name": "start",
+        "group": "ui-group-esp1",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "START",
+        "tooltip": "",
+        "color": "#fff",
+        "bgcolor": "#000",
+        "className": "order=1;",
+        "icon": "",
+        "payload": "START",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 70,
+        "y": 200,
+        "wires": [
+            [
+                "4f52597bdb171cd9",
+                "44810a2afb5551ec",
+                "4a1cb29c3cdca5d1"
+            ]
+        ]
+    },
+    {
+        "id": "f1fd1f3bd279dcf5",
+        "type": "ui_button",
+        "z": "flow1",
+        "name": "Gửi thời gian",
+        "group": "ui-group-esp1",
+        "order": 13,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "GỬI CẬP NHẬT",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "#0099FF",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 590,
+        "y": 460,
+        "wires": [
+            [
+                "gen_json"
+            ]
+        ]
+    },
+    {
+        "id": "153bdf73b54a9b96",
+        "type": "ui_button",
+        "z": "flow1",
+        "name": "",
+        "group": "ui-group-esp1",
+        "order": 15,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "XE ƯU TIÊN",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "#ff0000",
+        "className": "",
+        "icon": "",
+        "payload": "AMBULANCE",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 270,
+        "y": 580,
+        "wires": [
+            [
+                "4a1cb29c3cdca5d1",
+                "c6a3cd0e5e6c6f77"
+            ]
+        ]
+    },
+    {
+        "id": "3a77cf828d6dc100",
+        "type": "debug",
+        "z": "flow1",
+        "name": "recieved esp1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "c9c576c28a752f3c",
+        "type": "debug",
+        "z": "flow1",
+        "name": "recieved esp2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "c6a3cd0e5e6c6f77",
+        "type": "function",
+        "z": "flow1",
+        "name": "Auto Priority Redirect",
+        "func": "// Nếu là chọn ESP từ dropdown, lưu lại\nif (msg.payload === 'esp1' || msg.payload === 'esp2') {\n    flow.set('esp_selected', msg.payload);\n    return null;\n}\n\nlet esp = flow.get('esp_selected') || 'esp1';\nlet priorityTopic = (esp === 'esp1') ? 'to-esp1' : 'to-esp2';\nlet forceRedTopic = (esp === 'esp1') ? 'to-esp2' : 'to-esp1';\n\n// Tạo hai message: 1 gửi AMBULANCE, 1 gửi FORCE_RED\nlet messages = [\n    { topic: priorityTopic, payload: 'AMBULANCE' },\n    { topic: forceRedTopic, payload: 'FORCE_RED' }\n];\n\nreturn [messages];",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 520,
+        "wires": [
+            [
+                "fa7d509d1c221d2c"
+            ]
+        ]
+    },
+    {
+        "id": "fa7d509d1c221d2c",
+        "type": "mqtt out",
+        "z": "flow1",
+        "name": "MQTT OUT FORCE_RED",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_node",
+        "x": 930,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "d0428560fe47b874",
+        "type": "ui_dropdown",
+        "z": "flow1",
+        "name": "Chọn chế độ ưu tiên",
+        "label": "Ưu tiên cho ESP",
+        "tooltip": "",
+        "place": "",
+        "group": "ui-group-esp1",
+        "order": 14,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "ESP1",
+                "value": "esp1",
+                "type": "str"
+            },
+            {
+                "label": "ESP2",
+                "value": "esp2",
+                "type": "str"
+            }
+        ],
+        "topic": "",
+        "topicType": "str",
+        "className": "",
+        "x": 280,
+        "y": 520,
+        "wires": [
+            [
+                "c6a3cd0e5e6c6f77"
+            ]
+        ]
+    },
+    {
+        "id": "time_red",
+        "type": "ui_text_input",
+        "z": "flow1",
+        "name": "Thoi gian RED",
+        "label": "RED (ms)",
+        "tooltip": "",
+        "group": "ui-group-esp1",
+        "order": 10,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 200,
+        "y": 640,
+        "wires": [
+            [
+                "save_red"
+            ]
+        ]
+    },
+    {
+        "id": "time_green",
+        "type": "ui_text_input",
+        "z": "flow1",
+        "name": "Thoi gian GREEN",
+        "label": "GREEN (ms)",
+        "tooltip": "",
+        "group": "ui-group-esp1",
+        "order": 11,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 210,
+        "y": 680,
+        "wires": [
+            [
+                "save_green"
+            ]
+        ]
+    },
+    {
+        "id": "time_yellow",
+        "type": "ui_text_input",
+        "z": "flow1",
+        "name": "Thoi gian YELLOW",
+        "label": "YELLOW (ms)",
+        "tooltip": "",
+        "group": "ui-group-esp1",
+        "order": 12,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 210,
+        "y": 720,
+        "wires": [
+            [
+                "save_yellow"
+            ]
+        ]
+    },
+    {
+        "id": "save_red",
+        "type": "function",
+        "z": "flow1",
+        "name": "Luu RED",
+        "func": "flow.set(\"time_red\", msg.payload);\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "save_green",
+        "type": "function",
+        "z": "flow1",
+        "name": "Luu GREEN",
+        "func": "flow.set(\"time_green\", msg.payload);\nreturn null;",
+        "outputs": 1,
+        "x": 490,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "save_yellow",
+        "type": "function",
+        "z": "flow1",
+        "name": "Luu YELLOW",
+        "func": "flow.set(\"time_yellow\", msg.payload);\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_broker_node",
+        "type": "mqtt-broker",
+        "name": "Local MQTT Broker",
+        "broker": "10.11.75.22",
+        "port": "1883",
+        "clientid": "node-red-dashboard",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui-group-esp1",
+        "type": "ui_group",
+        "name": "ESP - Đèn Giao Thông",
+        "tab": "673867a7db0557f0",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "673867a7db0557f0",
+        "type": "ui_tab",
+        "name": "Traffic",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]
